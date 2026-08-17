@@ -1,0 +1,195 @@
+# ===============================
+# E-COMMERCE SHOPPING CART SYSTEM
+# ===============================
+
+PRODUCTS = {
+    1: {"name": "Wireless Mouse", "price": 1200},
+    2: {"name": "Mechanical Keyboard", "price": 4500},
+    3: {"name": "USB-C Cable", "price": 350},
+    4: {"name": "Laptop Stand", "price": 2200},
+    5: {"name": "Bluetooth Headphones", "price": 5800},
+}
+
+cart = {}
+
+
+def show_products():
+    print("\n========== AVAILABLE PRODUCTS ==========")
+    print(f"{'ID':<5}{'Product':<30}{'Price'}")
+    print("-" * 45)
+
+    for pid, item in PRODUCTS.items():
+        print(f"{pid:<5}{item['name']:<30}₹{item['price']}")
+
+    print("-" * 45)
+
+
+def add_to_cart():
+    show_products()
+
+    try:
+        pid = int(input("Enter Product ID: "))
+
+        if pid not in PRODUCTS:
+            print("❌ Invalid Product ID!")
+            return
+
+        qty = int(input("Enter Quantity: "))
+
+        if qty <= 0:
+            print("❌ Quantity must be greater than 0")
+            return
+
+        cart[pid] = cart.get(pid, 0) + qty
+
+        print(f"✅ {qty} x {PRODUCTS[pid]['name']} added to cart.")
+
+    except ValueError:
+        print("❌ Enter valid numbers.")
+
+
+def remove_from_cart():
+
+    if not cart:
+        print("🛒 Cart is Empty!")
+        return
+
+    view_cart()
+
+    try:
+        pid = int(input("Enter Product ID to remove: "))
+
+        if pid in cart:
+            del cart[pid]
+            print("✅ Item Removed Successfully.")
+        else:
+            print("❌ Item not found.")
+
+    except ValueError:
+        print("❌ Invalid Input.")
+
+
+def update_quantity():
+
+    if not cart:
+        print("🛒 Cart is Empty!")
+        return
+
+    view_cart()
+
+    try:
+        pid = int(input("Enter Product ID: "))
+
+        if pid not in cart:
+            print("❌ Item not found.")
+            return
+
+        qty = int(input("Enter New Quantity: "))
+
+        if qty <= 0:
+            del cart[pid]
+            print("🗑 Item Removed.")
+        else:
+            cart[pid] = qty
+            print("✅ Quantity Updated.")
+
+    except ValueError:
+        print("❌ Invalid Input.")
+
+
+def view_cart():
+
+    if not cart:
+        print("\n🛒 Your Cart is Empty.\n")
+        return 0
+
+    print("\n============== YOUR CART ==============")
+    print(f"{'Product':<25}{'Qty':<8}{'Price':<10}{'Subtotal'}")
+    print("-" * 60)
+
+    total = 0
+
+    for pid, qty in cart.items():
+        product = PRODUCTS[pid]
+        subtotal = product["price"] * qty
+        total += subtotal
+
+        print(f"{product['name']:<25}{qty:<8}₹{product['price']:<10}₹{subtotal}")
+
+    print("-" * 60)
+    print(f"TOTAL = ₹{total}")
+
+    return total
+
+
+def checkout():
+
+    total = view_cart()
+
+    if total == 0:
+        return
+
+    discount = 0
+
+    if total >= 5000:
+        discount = total * 0.10
+        print(f"\n🎉 Discount (10%) = ₹{discount:.2f}")
+
+    final_amount = total - discount
+
+    print(f"Final Amount = ₹{final_amount:.2f}")
+
+    confirm = input("Confirm Order (y/n): ").lower()
+
+    if confirm == "y":
+        print("\n✅ Order Placed Successfully!")
+        print("🙏 Thank You for Shopping.")
+        cart.clear()
+
+    else:
+        print("❌ Order Cancelled.")
+
+
+def main():
+
+    while True:
+
+        print("\n========== E-COMMERCE SHOPPING CART ==========")
+        print("1. View Products")
+        print("2. Add to Cart")
+        print("3. Remove from Cart")
+        print("4. Update Quantity")
+        print("5. View Cart")
+        print("6. Checkout")
+        print("7. Exit")
+
+        choice = input("Enter Your Choice (1-7): ")
+
+        if choice == "1":
+            show_products()
+
+        elif choice == "2":
+            add_to_cart()
+
+        elif choice == "3":
+            remove_from_cart()
+
+        elif choice == "4":
+            update_quantity()
+
+        elif choice == "5":
+            view_cart()
+
+        elif choice == "6":
+            checkout()
+
+        elif choice == "7":
+            print("👋 Thanks for Visiting!")
+            break
+
+        else:
+            print("❌ Invalid Choice.")
+
+
+if __name__ == "__main__":
+    main()
